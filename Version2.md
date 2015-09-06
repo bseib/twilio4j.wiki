@@ -11,4 +11,4 @@ I am also thinking about using Jersey to accomplish this, since it already has m
 
 Jersey 2.0 cleans up their built-in dependency injection, so perhaps we shall wait until it is available.
 
-Share your thoughts on issue #5.
+Share your thoughts on [issue #5](https://github.com/bseib/twilio4j/issues/5).
