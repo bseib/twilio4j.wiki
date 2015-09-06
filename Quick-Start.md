@@ -1,9 +1,9 @@
-# Introduction
+### Introduction
 Twilio4j consists of a servlet that will drive a state machine. You supply the state machine by extending the TwilioStateMachineServlet? class (which itself is a ultimately a subclass of HttpServlet?). In order to create your subclass, you first need to create an Enum that enumerates all the possible states of your state machine.
 
 You will also add an entry to your web.xml file to map a servletPath to your new state machine class.
 
-## 1) Create an Enum for the States
+#### 1) Create an Enum for the States
 Example:
 
 ```java
@@ -13,7 +13,7 @@ public enum NumberGameState {
 }
 ```
 
-## 2) Create a subclass of TwilioStateMachineServlet?
+#### 2) Create a subclass of TwilioStateMachineServlet?
 Note that your enumerated type is used to "type" the TwilioStateMachineServlet?. Also note the static import to conveniently allow you to refer to the states without their classname. This is certainly not required.
 
 ```java
@@ -77,7 +77,7 @@ public class NumberGameStateMachineServlet extends TwilioStateMachineServlet<Num
 }
 ```
 
-## 3) map your state machine to a servlet path
+#### 3) map your state machine to a servlet path
 Edit your web.xml file, adding a mapping of your new state machine class to the servlet path of your choice.
 
 Example:
@@ -96,9 +96,9 @@ Example:
         </servlet-mapping>
 ```
 
-## 4) Point your Twilio voice handler to your new servlet
+#### 4) Point your Twilio voice handler to your new servlet
 I.e., from https://www.twilio.com/user/account/phone-numbers/ , edit your number and supply the url of your new servlet:
 
 Voice URL:  http://www.yourhost.dom/ngs
 
-## 5) Call your Twilio phone number and try it out!
+#### 5) Call your Twilio phone number and try it out!
